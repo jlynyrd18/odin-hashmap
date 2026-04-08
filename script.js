@@ -64,6 +64,21 @@ class HashMap {
         }
         return false;
     }
+
+    remove(key) {
+        let hashCode = this.hash(key);
+        let bucket = this.buckets[hashCode];
+
+        for(let i = 0; i < bucket.length; i++){
+            if(bucket[i].key === key) {
+                bucket.splice(i, 1);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    
 }
 
 const test = new HashMap();
@@ -72,6 +87,7 @@ console.log(test.hash('apple'));//10
 test.set('banana', 'yellow');
 console.log(test.get('banana', 'yellow'));//yellow
 console.log(test.has('banana', 'yellow'));//true
+console.log(test.remove('banana', 'yellow'));
 console.log(test.get('carrot', 'orange'));//null
 test.set('dog', 'brown');
 test.set('elephant', 'gray');
