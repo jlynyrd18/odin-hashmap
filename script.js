@@ -85,6 +85,12 @@ class HashMap {
         });
         return total;
     }
+
+    clear() {
+        this.buckets.forEach((bucket) => {
+            bucket = [];
+        })
+    }
 }
 
 const test = new HashMap();
