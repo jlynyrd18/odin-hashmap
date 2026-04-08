@@ -21,8 +21,25 @@ class HashMap {
     }
 
     set(key, value) {
-        
+        let hashCode = this.hash(key);
+        let bucket = this.buckets[hashCode];
+        let found = false;
+        if(bucket.length === 0) {
+            bucket.push({key, value});
+        }else {
+            for(let i = 0; i < bucket.length; i++) {
+                if(bucket[i].key === key) {
+                    bucket[i].value = value;
+                    found = true;
+                }
+            }
+            if(found === false) {
+                    bucket.push({key, value});
+                }
+        }
     }
+
+    
 }
 
 const test = new HashMap();
