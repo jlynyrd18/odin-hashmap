@@ -78,7 +78,13 @@ class HashMap {
         return false;
     }
 
-    
+    length() {
+        let total = 0;
+        this.buckets.forEach((bucket) => {
+            total += bucket.length;
+        });
+        return total;
+    }
 }
 
 const test = new HashMap();
@@ -87,8 +93,8 @@ console.log(test.hash('apple'));//10
 test.set('banana', 'yellow');
 console.log(test.get('banana', 'yellow'));//yellow
 console.log(test.has('banana', 'yellow'));//true
-console.log(test.remove('banana', 'yellow'));
-console.log(test.get('carrot', 'orange'));//null
+console.log(test.remove('banana', 'yellow'));//true
+console.log(test.remove('carrot', 'orange'));//false
 test.set('dog', 'brown');
 test.set('elephant', 'gray');
 test.set('frog', 'green');
