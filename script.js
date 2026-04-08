@@ -91,6 +91,16 @@ class HashMap {
             bucket = [];
         })
     }
+
+    keys() {
+        let keyArray = [];
+        this.buckets.forEach((bucket) => {
+            for(let i = 0; i < bucket.length; i++) {
+                keyArray.push(bucket[i].key);
+            }
+        })
+        return keyArray;
+    }
 }
 
 const test = new HashMap();
