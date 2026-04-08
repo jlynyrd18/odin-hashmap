@@ -21,6 +21,22 @@ class HashMap {
     }
 
     set(key, value) {
+        let currentLoad = this.length() / this.capacity;
+        let newBuckets = [];
+        if(currentLoad >= this.loadfactor) {
+            this.capacity = this.capacity * 2;
+            for(let i = 0; i < this.capacity; i++) {
+                let newArray = [];
+                newBuckets.push(newArray);
+            }
+            this.buckets.forEach((bucket) => {
+                for(let i = 0; i < bucket.length; i++) {
+                    let newIndex = this.hash(bucket[i].key) % this.capacity;
+                    newBuckets[newIndex].push(bucket[i]);
+                }
+            })
+            this.buckets = newBuckets;
+        }
         let hashCode = this.hash(key);
         let bucket = this.buckets[hashCode];
         let found = false;
@@ -37,6 +53,7 @@ class HashMap {
                     bucket.push({key, value});
                 }
         }
+        
     }
 
     get(key) {
