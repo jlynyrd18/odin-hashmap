@@ -88,7 +88,7 @@ class HashMap {
 
     clear() {
         this.buckets.forEach((bucket) => {
-            bucket = [];
+            bucket.length = 0;
         })
     }
 
@@ -110,6 +110,19 @@ class HashMap {
             }
         })
         return valueArray;
+    }
+
+    entries() {
+        let entriesArray = [];
+        this.buckets.forEach((bucket) => {
+            for(let i = 0; i < bucket.length; i++) {
+                let pairArray = [];
+                pairArray.push(bucket[i].key);
+                pairArray.push(bucket[i].value);
+                entriesArray.push(pairArray);
+            }
+        })
+        return entriesArray;
     }
 }
 
