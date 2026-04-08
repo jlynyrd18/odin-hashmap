@@ -39,20 +39,46 @@ class HashMap {
         }
     }
 
-    
+    get(key) {
+        let hashCode = this.hash(key);
+        let bucket = this.buckets[hashCode];
+        let found = false;
+
+        for(let i = 0; i < bucket.length; i++) {
+            if(bucket[i].key === key) {
+                found = true;
+                return bucket[i].value;
+            }
+        }
+        return null;
+    }
+
+    has(key) {
+        let hashCode = this.hash(key);
+        let bucket = this.buckets[hashCode];
+
+        for(let i = 0; i < bucket.length; i++){
+            if(bucket[i].key === key) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
 
 const test = new HashMap();
 
-console.log(test.hash('apple'));
-// test.set('banana', 'yellow');
-// test.set('carrot', 'orange');
-// test.set('dog', 'brown');
-// test.set('elephant', 'gray');
-// test.set('frog', 'green');
-// test.set('grape', 'purple');
-// test.set('hat', 'black');
-// test.set('ice cream', 'white');
-// test.set('jacket', 'blue');
-// test.set('kite', 'pink');
-// test.set('lion', 'golden');
+console.log(test.hash('apple'));//10
+test.set('banana', 'yellow');
+console.log(test.get('banana', 'yellow'));//yellow
+console.log(test.has('banana', 'yellow'));//true
+console.log(test.get('carrot', 'orange'));//null
+test.set('dog', 'brown');
+test.set('elephant', 'gray');
+test.set('frog', 'green');
+test.set('grape', 'purple');
+test.set('hat', 'black');
+test.set('ice cream', 'white');
+test.set('jacket', 'blue');
+test.set('kite', 'pink');
+test.set('lion', 'golden');
