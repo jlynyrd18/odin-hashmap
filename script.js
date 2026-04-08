@@ -42,11 +42,9 @@ class HashMap {
     get(key) {
         let hashCode = this.hash(key);
         let bucket = this.buckets[hashCode];
-        let found = false;
 
         for(let i = 0; i < bucket.length; i++) {
             if(bucket[i].key === key) {
-                found = true;
                 return bucket[i].value;
             }
         }
@@ -128,18 +126,33 @@ class HashMap {
 
 const test = new HashMap();
 
-console.log(test.hash('apple'));//10
+test.set('apple', 'red');
 test.set('banana', 'yellow');
-console.log(test.get('banana', 'yellow'));//yellow
-console.log(test.has('banana', 'yellow'));//true
-console.log(test.remove('banana', 'yellow'));//true
-console.log(test.remove('carrot', 'orange'));//false
-test.set('dog', 'brown');
-test.set('elephant', 'gray');
-test.set('frog', 'green');
 test.set('grape', 'purple');
-test.set('hat', 'black');
-test.set('ice cream', 'white');
-test.set('jacket', 'blue');
-test.set('kite', 'pink');
-test.set('lion', 'golden');
+
+console.log(test.get('apple'));
+console.log(test.get('banana'));
+console.log(test.get('grape'));
+console.log(test.get('fake'));
+
+console.log(test.has('apple'));
+console.log(test.has('fake'));
+
+console.log(test.length());
+
+test.set('apple', 'green');
+console.log(test.get('apple'));
+console.log(test.length());
+
+console.log(test.keys());
+
+console.log(test.entries());
+
+test.remove('banana');
+console.log(test.get('banana'));
+console.log(test.length());
+
+test.clear();
+console.log(test.length());
+console.log(test.keys());
+console.log(test.entries());
